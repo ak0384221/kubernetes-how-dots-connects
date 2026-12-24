@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: frontend
+  name: frontend
+  namespace: kube-todo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - image: ak0384221/todo-frontend:latest
+        name: todo-frontend
+        ports:
+        - containerPort: 80
+        resources: {}
+        env:
+        - name: BACKEND_URL
+          value: backend:5000
+status: {}

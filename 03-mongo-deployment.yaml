@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: mongo
+  name: mongo
+  namespace: kube-todo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: mongo
+    spec:
+      containers:
+      - image: mongo:7
+        name: mongo
+        volumeMounts:
+          - name: data
+            mountPath: /data/db
+
+        ports:
+        - containerPort: 27017
+        resources: {}
+      
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: mongo-data
+status: {}
